@@ -1,0 +1,4 @@
+torch==2.7.0
+litserve==0.2.10
+python-multipart
+numpy==2.2.4

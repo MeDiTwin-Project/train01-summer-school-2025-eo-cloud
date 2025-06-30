@@ -1,0 +1,28 @@
+stages:
+  - build
+  - deploy
+
+jupyter-build:
+  stage: build
+  image: python:3.12-slim
+  script:
+    - pip install -U jupyter-book
+    - jupyter-book clean docs
+    - jupyter-book build docs
+  artifacts:
+    paths:
+      - docs/_build/html # only HTML output is needed by Pages
+    expire_in: 1 hour # optional: keep artifacts temporarily for next stage
+
+pages:
+  stage: deploy
+  image: busybox:latest
+  script:
+    - mv docs/_build/html public # GitLab Pages expects `public/` directory
+    #- ls -lhR public
+  artifacts:
+    paths:
+      - public
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+      when: always

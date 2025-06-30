@@ -1,0 +1,44 @@
+# Table of contents
+# Learn more at https://jupyterbook.org/customize/toc.html
+
+format: jb-book
+root: intro
+parts:
+  - caption: Training Program
+    chapters:
+      - file: agenda
+  #- caption: Trainer Guide
+  #  chapters:
+  #    - file: trainer_guide
+  - caption: Training Content
+    chapters:
+      - file: chapter1/1_introduction_eo_cc
+        sections:
+          - file: chapter1/0_explore_cdse_odata_api
+          - file: chapter1/1_explore_cdse_stac_api
+          - file: chapter1/2_download_cdse_stac_api
+          - file: chapter1/3_download_aws_stac_api
+          - file: chapter1/4_download_planetary_computer_stac_api
+          - file: chapter1/5_explore_aws_stac_api_dask_odc
+          - file: chapter1/6_download_cds_api
+
+      - file: chapter2/1_cloud_native_eo
+        sections:
+          - file: chapter2/0_create_cloud_native_formats
+          - file: chapter2/1_work_with_cloud_storage
+          - file: chapter2/2_create_stac_catalog
+          - file: chapter2/3_intro_xarray
+          - file: chapter2/4_intro_dask
+          - file: chapter2/5_xarray_dask
+      - file: chapter3/0_introduction_day3
+        sections:
+          - file: chapter3/1_introduction_to_ai
+          - file: chapter3/2_clay_foundation_model
+          - file: chapter3/3_introduction_to_docker_kubernetes
+      - file: chapter4/1_ml_pipelines
+      - file: chapter5/0_inference_model_deployment
+        sections:
+          - file: chapter5/1_inference_era5_forecast
+          - file: chapter5/2_inference_esa_classification
+          - file: chapter5/3_ml_serve
+          - file: chapter5/esa_worldcover_litserve/test_esa_litserve_api

@@ -1,0 +1,27 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: flask-ingress
+  namespace: flask-app-ns
+  annotations:
+    cert-manager.io/cluster-issuer: ecmwf-meditwin-issuer
+    nginx.ingress.kubernetes.io/backend-protocol: HTTP
+    nginx.ingress.kubernetes.io/ssl-redirect: "true"
+    nginx.ingress.kubernetes.io/proxy-body-size: "500m"
+    external-dns.alpha.kubernetes.io/hostname: moflask.internal.meditwin-project.eu
+spec:
+  rules:
+    - host: moflask.internal.meditwin-project.eu
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: flask-service
+                port:
+                  number: 80
+  tls:
+    - hosts:
+        - moflask.internal.meditwin-project.eu
+      secretName: flask-tls

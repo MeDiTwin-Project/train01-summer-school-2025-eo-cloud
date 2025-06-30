@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: esa-litserve-deployment
+  namespace: flask-app-ns
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: esa-litserve-deployment
+  template:
+    metadata:
+      labels:
+        app: esa-litserve-deployment
+    spec:
+      containers:
+        - name: esa-litserve-container
+          image: albughdadim/esa_litserve:latest
+          ports:
+            - containerPort: 5000
