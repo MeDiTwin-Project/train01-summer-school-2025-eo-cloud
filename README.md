@@ -50,6 +50,11 @@ For more information, see the [Jupyter Book documentation](https://jupyterbook.o
 
 ## Acknowledgement
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/_static/EN_FundedbytheEU_RGB_NEG.png">
+  <img src="docs/_static/EN_FundedbytheEU_RGB_POS.png" alt="Funded by the European Union" height="80">
+</picture>
+
 Material by Mohanad Albughdadi and Vasileios Baousis, European Centre for Medium-Range Weather
 Forecasts (ECMWF), 2025.
 
